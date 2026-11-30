@@ -13,7 +13,6 @@ function AddTransactionForm({ onAddTransaction }) {
   event.preventDefault()
   onAddTransaction(formData)
 
-  
 }
 
  return (
@@ -22,17 +21,20 @@ function AddTransactionForm({ onAddTransaction }) {
     <input
       id="date"
       type="text"
+      required
       value={formData.date}
       onChange={(event) =>
         setFormData({ ...formData, date: event.target.value })
       }
     />
     <label htmlFor="amount">مبلغ</label>
-<input
-  id="amount"
-  type="number"
-  value={formData.amount}
-  onChange={(event) =>
+    <input
+     id="amount"
+     type="number"
+     required
+     min='1'
+     value={formData.amount}
+    onChange={(event) =>
     setFormData({ ...formData, amount: event.target.value })
   }
 />
@@ -51,6 +53,7 @@ function AddTransactionForm({ onAddTransaction }) {
 <label htmlFor="description">توضیحات</label>
 <textarea
   id="description"
+  required
   value={formData.description}
   onChange={(event) =>
     setFormData({ ...formData, description: event.target.value })
