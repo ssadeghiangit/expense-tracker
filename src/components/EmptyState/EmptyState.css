@@ -1,0 +1,22 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 676px;
+  text-align: center;
+}
+
+.empty-state img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #6b7580;
+  font-size: 16px;
+}

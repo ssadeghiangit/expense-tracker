@@ -1,4 +1,5 @@
 import './TransactionTable.css'
+import deleteIcon from '../../assets/Icons/delete.svg'
 
 function formatDate(date) {
   return date.replace(/[0-9]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[digit])
@@ -7,11 +8,9 @@ function formatDate(date) {
 function formatAmount(amount) {
   return amount.toLocaleString('fa-IR')
 }
-function TransactionTable({ title, transactions }) {
+function TransactionTable({ transactions, onDeleteTransaction }) {
   return (
     <div className="transaction-table">
-      <h2 className="table-title">{title}</h2>
-
       <div className="desktop-table">
         <table>
           <thead>
@@ -20,6 +19,7 @@ function TransactionTable({ title, transactions }) {
               <th>درآمد (تومان)</th>
               <th>هزینه (تومان)</th>
               <th>شرح</th>
+              <th></th>
             </tr>
           </thead>
 
@@ -45,6 +45,16 @@ function TransactionTable({ title, transactions }) {
                 </td>
 
                 <td>{transaction.description}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="delete-transaction-button"
+                    aria-label={`حذف تراکنش ${transaction.description}`}
+                    onClick={() => onDeleteTransaction(transaction.id)}
+                  >
+                    <img src={deleteIcon} alt="" />
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -53,9 +63,15 @@ function TransactionTable({ title, transactions }) {
       <div className="mobile-transactions">
         {transactions.map((transaction) => (
           <div className="transaction-card" key={transaction.id}>
-            <div className="transaction-card-top">
+            <div className="transaction-card-right">
               <span>{formatDate(transaction.date)}</span>
 
+              <div className="transaction-card-description">
+                {transaction.description}
+              </div>
+            </div>
+
+            <div className="transaction-card-left">
               <span className={`transaction-card-amount ${transaction.type}`}>
                 <span dir="ltr">
                   {transaction.type === 'income' ? '+' : '-'}
@@ -63,10 +79,15 @@ function TransactionTable({ title, transactions }) {
                 </span>
                 <span>تومان</span>
               </span>
-            </div>
 
-            <div className="transaction-card-description">
-              {transaction.description}
+              <button
+                type="button"
+                className="delete-transaction-button"
+                aria-label={`حذف تراکنش ${transaction.description}`}
+                onClick={() => onDeleteTransaction(transaction.id)}
+              >
+                <img src={deleteIcon} alt="" />
+              </button>
             </div>
           </div>
         ))}
