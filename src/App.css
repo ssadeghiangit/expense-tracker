@@ -1,5 +1,6 @@
 .app-container {
   width: calc(100% - 32px);
+  position: relative;
   max-width: 768px;
   min-height: 803px;
   margin: 0 auto;

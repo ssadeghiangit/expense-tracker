@@ -1,0 +1,275 @@
+.add-transaction-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  height: 296px;
+  gap: 40px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 204px;
+  gap: 20px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: row;
+  direction: rtl;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.form-row--type {
+  height: 24px;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.form-row--type .form-item {
+  height: 24px;
+}
+
+.form-label {
+  display: flex;
+  direction: ltr;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  width: 160px;
+  height: 24px;
+  padding: 0;
+  gap: 4px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  color: #242d35;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: right;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 312px;
+  height: 40px;
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.form-control input {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  gap: 4px;
+  box-sizing: border-box;
+  border: 1px solid #dcdfe3;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #242d35;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 14px;
+}
+
+.form-control input:focus {
+  outline: none;
+  border-color: #0e33f3;
+}
+
+.form-control input:focus-visible {
+  outline: 2px solid rgba(14, 51, 243, 0.15);
+  outline-offset: 1px;
+}
+
+
+
+.form-row--type .form-control {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 312px;
+  height: 22px;
+  flex: 0 0 312px;
+}
+
+.radio-option {
+  position: relative;
+  display: flex;
+  flex: 0 0 152px;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  width: 152px;
+  height: 22px;
+  gap: 16px;
+  direction: ltr;
+  cursor: pointer;
+}
+
+
+.form-actions {
+  display: flex;
+  flex-direction: row;
+  direction: ltr;
+  align-items: center;
+  width: 100%;
+  height: 52px;
+  padding: 0 24px 20px;
+  gap: 8px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.form-actions button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 32px;
+  padding: 0;
+  gap: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.submit-button {
+  width: 58px;
+  padding: 0 16px !important;
+  border: 1px solid #0e33f3;
+  background: #0e33f3;
+  color: #ffffff;
+  box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+}
+
+.cancel-button {
+  width: 75px;
+  padding: 0 15px !important;
+  border: 1px solid #dcdfe3;
+  background: #ffffff;
+  color: #242d35;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+}
+.transaction-type-control {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 312px;
+  height: 22px;
+  direction: ltr;
+}
+.transaction-type-options {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 312px;
+  height: 22px;
+  gap: 8px;
+  flex: 0 0 312px;
+  direction: ltr;
+}
+.radio-option > span:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 57px;
+  height: 22px;
+  color: #242d35;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.radio-circle {
+  display: flex;
+  flex: 0 0 16px;
+  justify-content: center;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.radio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0e33f3;
+  opacity: 0;
+}
+
+.radio-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-option:has(input:checked) .radio-circle {
+  border: 1px solid #0e33f3;
+}
+
+.radio-option:has(input:checked) .radio-dot {
+  opacity: 1;
+}
+
+.date-control {
+  position: relative;
+}
+
+.date-control input {
+  padding-left: 40px;
+}
+
+.calendar-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+.date-control input {
+  text-align: right;
+  direction: rtl;
+  padding-left: 40px;
+}

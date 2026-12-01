@@ -44,9 +44,15 @@ function App() {
         </button>
       </header>
 
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <h2>افزودن تراکنش</h2>
-        <AddTransactionForm onAddTransaction={handleAddTransaction} />
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="افزودن تراکنش"
+      >
+        <AddTransactionForm
+          onAddTransaction={handleAddTransaction}
+          onCancel={() => setIsModalOpen(false)}
+        />
       </Modal>
 
       {transactionsList.length > 0 ? (

@@ -1,15 +1,37 @@
 import './Modal.css'
+import closeIcon from '../../assets/Icons/Button Close.svg'
 
-function Modal({ isOpen, onClose, children }) {
+function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) {
     return null
   }
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={(event) => event.stopPropagation()}>
-        {children}
-      </div>
+      <section
+        className="modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <header className="modal-header">
+          <h2 id="modal-title">{title}</h2>
+
+          <button
+            type="button"
+            className="modal-close-button"
+            onClick={onClose}
+            aria-label="بستن پنجره"
+          >
+            <img src={closeIcon} alt="" />
+          </button>
+        </header>
+
+        <div className="modal-body">
+          {children}
+        </div>
+      </section>
     </div>
   )
 }
