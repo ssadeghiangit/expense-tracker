@@ -25,8 +25,8 @@ function App() {
   function handleDeleteTransaction(transactionId) {
     setTransactionsList((prevTransactions) =>
       prevTransactions.filter(
-        (transaction) => transaction.id !== transactionId
-      )
+        (transaction) => transaction.id !== transactionId,
+      ),
     )
   }
 
@@ -60,13 +60,11 @@ function App() {
           transactions={transactionsList}
           onDeleteTransaction={handleDeleteTransaction}
         />
-
       ) : (
         <EmptyState />
       )}
     </main>
   )
-
 }
 
 export default App

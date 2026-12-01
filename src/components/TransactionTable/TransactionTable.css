@@ -82,14 +82,12 @@
   cursor: pointer;
 }
 
-
 .delete-transaction-button img {
   display: block;
   width: 20px;
   height: 20px;
   object-fit: contain;
 }
-
 
 @media (max-width: 600px) {
   .transaction-table .desktop-table {
@@ -103,36 +101,34 @@
     width: 100%;
   }
 
- .transaction-table .transaction-card {
-  width: 100%;
-  min-height: 78px;
-  padding: 14px 16px;
-  background-color: #fafafb;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: stretch;
-  gap: 8px;
-}
-.transaction-table .transaction-card-right,
-.transaction-table .transaction-card-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
+  .transaction-table .transaction-card {
+    width: 100%;
+    min-height: 78px;
+    padding: 14px 16px;
+    background-color: #fafafb;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .transaction-table .transaction-card-right,
+  .transaction-table .transaction-card-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 
-.transaction-table .transaction-card-right {
-  align-items: flex-start;
-  flex: 1;
-}
+  .transaction-table .transaction-card-right {
+    align-items: flex-start;
+    flex: 1;
+  }
 
-.transaction-table .transaction-card-left {
-  align-items: flex-end;
-  flex-shrink: 0;
-}
-
- 
+  .transaction-table .transaction-card-left {
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
 
   .transaction-table .transaction-card-top > span:first-child,
   .transaction-table .transaction-card-amount {
@@ -140,8 +136,6 @@
     font-weight: 500;
     line-height: 20px;
   }
-
-
 
   .transaction-table .transaction-card-amount {
     display: inline-flex;
@@ -166,4 +160,3 @@
     color: #242d35;
   }
 }
-

@@ -11,7 +11,6 @@ function formatAmount(amount) {
 function TransactionTable({ transactions, onDeleteTransaction }) {
   return (
     <div className="transaction-table">
-
       <div className="desktop-table">
         <table>
           <thead>
@@ -56,7 +55,6 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
                     <img src={deleteIcon} alt="" />
                   </button>
                 </td>
-
               </tr>
             ))}
           </tbody>
@@ -64,7 +62,6 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
       </div>
       <div className="mobile-transactions">
         {transactions.map((transaction) => (
-
           <div className="transaction-card" key={transaction.id}>
             <div className="transaction-card-right">
               <span>{formatDate(transaction.date)}</span>
@@ -93,7 +90,6 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
               </button>
             </div>
           </div>
-
         ))}
       </div>
     </div>

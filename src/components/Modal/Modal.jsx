@@ -28,9 +28,7 @@ function Modal({ isOpen, onClose, title, children }) {
           </button>
         </header>
 
-        <div className="modal-body">
-          {children}
-        </div>
+        <div className="modal-body">{children}</div>
       </section>
     </div>
   )

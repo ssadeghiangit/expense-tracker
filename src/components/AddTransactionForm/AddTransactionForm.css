@@ -109,8 +109,6 @@
   outline-offset: 1px;
 }
 
-
-
 .form-row--type .form-control {
   display: flex;
   justify-content: flex-end;
@@ -133,7 +131,6 @@
   direction: ltr;
   cursor: pointer;
 }
-
 
 .form-actions {
   display: flex;
