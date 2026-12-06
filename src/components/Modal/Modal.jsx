@@ -15,6 +15,7 @@ function Modal({ isOpen, onClose, title, children }) {
         aria-labelledby="modal-title"
         onClick={(event) => event.stopPropagation()}
       >
+        <div className="modal-handle" aria-hidden="true" />
         <header className="modal-header">
           <h2 id="modal-title">{title}</h2>
 

@@ -27,6 +27,7 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
   return (
     <form className="add-transaction-form" onSubmit={handleSubmit}>
       <div className="form-fields">
+
         <div className="form-row">
           <div className="form-item">
             <div className="form-control date-control">
@@ -34,7 +35,6 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
                 id="date"
                 name="date"
                 type="text"
-
                 required
                 value={formData.date}
                 onChange={handleChange}
@@ -74,7 +74,7 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
             <div className="form-control transaction-type-control">
               <div className="transaction-type-options">
                 <label className="radio-option">
-                  <span>درآمد</span>
+                  <span>هزینه</span>
                   <span className="radio-circle">
                     <span className="radio-dot" />
                   </span>
@@ -88,7 +88,7 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
                 </label>
 
                 <label className="radio-option">
-                  <span>هزینه</span>
+                  <span>درآمد</span>
                   <span className="radio-circle">
                     <span className="radio-dot" />
                   </span>
@@ -125,6 +125,7 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
             </label>
           </div>
         </div>
+
       </div>
 
       <div className="form-actions">
@@ -132,7 +133,11 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
           ثبت
         </button>
 
-        <button className="cancel-button" type="button" onClick={onCancel}>
+        <button
+          className="cancel-button"
+          type="button"
+          onClick={onCancel}
+        >
           انصراف
         </button>
       </div>

@@ -1,5 +1,5 @@
 .modal-overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
@@ -48,7 +48,9 @@
   font-family: 'Vazirmatn', sans-serif;
   font-size: 16px;
   font-weight: 500;
+  font-style: normal;
   line-height: 22px;
+  letter-spacing: 0;
   text-align: right;
 }
 
@@ -79,10 +81,13 @@
   height: 296px;
   flex: 0 0 296px;
 }
+.modal-handle {
+  display: none;
+}
+
+
 @media (max-width: 552px) {
   .modal-overlay {
-    position: fixed;
-    inset: 0;
     align-items: flex-end;
     padding: 0;
   }
@@ -90,6 +95,44 @@
   .modal-content {
     width: 100%;
     max-width: 520px;
-    border-radius: 8px 8px 0 0;
+    height: 388px;
+    max-height: 90dvh;
+    gap: 12px;
+    padding-top: 12px;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+
+  }
+.modal-handle {
+  display: block;
+  align-self: center;
+  flex: 0 0 4px;
+  width: 24px;
+  height: 4px;
+  background-color: #d1d4dd;
+  border-radius: 4px;
+}
+
+  .modal-header {
+    justify-content: center;
+    padding: 0 24px;
+  }
+  .modal-header h2 {
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+  .modal-close-button {
+    display: none;
+  }
+
+  .modal-body {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
   }
 }
