@@ -1,14 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import TransactionTable from './components/TransactionTable/TransactionTable'
-import transactions from './data/transactions'
 import './App.css'
 import Modal from './components/Modal/Modal'
 import AddTransactionForm from './components/AddTransactionForm/AddTransactionForm'
 import EmptyState from './components/EmptyState/EmptyState'
 
 function App() {
-  const [transactionsList, setTransactionsList] = useState(transactions)
+  const [transactionsList, setTransactionsList] = useState(() => {
+    const savedTransactions = localStorage.getItem('expenseTrackerData')
+
+    return savedTransactions ? JSON.parse(savedTransactions) : []
+  })
   const [isModalOpen, setIsModalOpen] = useState(false)
+
+  useEffect(() => {
+    localStorage.setItem('expenseTrackerData', JSON.stringify(transactionsList))
+  }, [transactionsList])
 
   function handleAddTransaction(newTransaction) {
     setTransactionsList((prevTransactions) => [

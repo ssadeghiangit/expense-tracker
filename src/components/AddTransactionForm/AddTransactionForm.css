@@ -113,9 +113,10 @@
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
-  width: 312px;
+  width: auto;
   height: 22px;
-  flex: 0 0 312px;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .radio-option {
@@ -269,4 +270,95 @@
   text-align: right;
   direction: rtl;
   padding-left: 40px;
+}
+@media (max-width: 552px) {
+  .form-row {
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    padding: 0;
+  }
+
+  .form-item {
+    width: 360px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .form-label {
+    width: 120px;
+    flex: 0 0 120px;
+  }
+
+  .form-control {
+    width: 240px;
+    flex: 0 0 240px;
+    min-width: 0;
+  }
+
+  .form-row--type {
+    height: 24px;
+  }
+
+  .form-row--type .form-item {
+    display: grid;
+    grid-template-columns: 240px 120px;
+    height: 24px;
+  }
+
+  .form-row--type .form-control {
+    width: 240px;
+    height: 22px;
+    flex: none;
+  }
+
+  .transaction-type-control {
+    width: 240px;
+    height: 22px;
+  }
+
+  .transaction-type-options {
+    width: 240px;
+    height: 22px;
+    flex: 0 0 240px;
+    justify-content: space-between;
+  }
+
+  .radio-option {
+    width: 116px;
+    flex: 0 0 116px;
+    height: 22px;
+    gap: 16px;
+  }
+
+  .radio-option > span:first-child {
+    width: 33px;
+  }
+
+  .form-actions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    display: flex;
+    flex-direction: row;
+    direction: ltr;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 40px;
+    padding: 0 16px;
+    gap: 16px;
+    box-sizing: border-box;
+  }
+
+  .form-actions button {
+    width: auto;
+    height: 40px;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 16px;
+    border-radius: 8px;
+    box-sizing: border-box;
+  }
 }

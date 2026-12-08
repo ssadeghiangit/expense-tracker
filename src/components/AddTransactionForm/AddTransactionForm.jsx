@@ -1,6 +1,13 @@
 import { useState } from 'react'
+import { isValidJalaaliDate, toJalaali } from 'jalaali-js'
 import './AddTransactionForm.css'
 import calendarIcon from '../../assets/Icons/Calendar.svg'
+
+function convertPersianDigits(value) {
+  return value.replace(/[۰-۹]/g, (digit) =>
+    '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit).toString(),
+  )
+}
 
 function AddTransactionForm({ onAddTransaction, onCancel }) {
   const [formData, setFormData] = useState({
@@ -21,6 +28,37 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
 
   function handleSubmit(event) {
     event.preventDefault()
+
+    const normalizedDate = convertPersianDigits(formData.date)
+    const [year, month, day] = normalizedDate.split('/').map(Number)
+
+    // بررسی معتبر بودن تاریخ شمسی
+    if (!isValidJalaaliDate(year, month, day)) {
+      alert('تاریخ واردشده معتبر نیست.')
+      return
+    }
+
+    // تبدیل تاریخ امروز به شمسی
+    const today = new Date()
+    const currentDate = toJalaali(
+      today.getFullYear(),
+      today.getMonth() + 1,
+      today.getDate(),
+    )
+
+    // بررسی اینکه تاریخ واردشده در آینده نباشد
+    const isFutureDate =
+      year > currentDate.jy ||
+      (year === currentDate.jy && month > currentDate.jm) ||
+      (year === currentDate.jy &&
+        month === currentDate.jm &&
+        day > currentDate.jd)
+
+    if (isFutureDate) {
+      alert('تاریخ تراکنش نمی‌تواند در آینده باشد.')
+      return
+    }
+
     onAddTransaction(formData)
   }
 
@@ -34,7 +72,8 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
                 id="date"
                 name="date"
                 type="text"
-
+                pattern="[0-9۰-۹]{4}/[0-9۰-۹]{2}/[0-9۰-۹]{2}"
+                title="تاریخ را به شکل سال/ماه/روز وارد کنید"
                 required
                 value={formData.date}
                 onChange={handleChange}
@@ -74,20 +113,6 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
             <div className="form-control transaction-type-control">
               <div className="transaction-type-options">
                 <label className="radio-option">
-                  <span>درآمد</span>
-                  <span className="radio-circle">
-                    <span className="radio-dot" />
-                  </span>
-                  <input
-                    type="radio"
-                    name="type"
-                    value="income"
-                    checked={formData.type === 'income'}
-                    onChange={handleChange}
-                  />
-                </label>
-
-                <label className="radio-option">
                   <span>هزینه</span>
                   <span className="radio-circle">
                     <span className="radio-dot" />
@@ -97,6 +122,20 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
                     name="type"
                     value="expense"
                     checked={formData.type === 'expense'}
+                    onChange={handleChange}
+                  />
+                </label>
+
+                <label className="radio-option">
+                  <span>درآمد</span>
+                  <span className="radio-circle">
+                    <span className="radio-dot" />
+                  </span>
+                  <input
+                    type="radio"
+                    name="type"
+                    value="income"
+                    checked={formData.type === 'income'}
                     onChange={handleChange}
                   />
                 </label>
