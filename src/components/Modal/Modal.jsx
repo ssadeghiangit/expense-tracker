@@ -15,21 +15,25 @@ function Modal({ isOpen, onClose, title, children }) {
         aria-labelledby="modal-title"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="modal-handle" aria-hidden="true" />
-        <header className="modal-header">
-          <h2 id="modal-title">{title}</h2>
+        <div className="modal-handle" aria-hidden="true">
+          <div className="modal-handle-line" />
+        </div>
+        <div className="modal-main">
+          <header className="modal-header">
+            <h2 id="modal-title">{title}</h2>
 
-          <button
-            type="button"
-            className="modal-close-button"
-            onClick={onClose}
-            aria-label="بستن پنجره"
-          >
-            <img src={closeIcon} alt="" />
-          </button>
-        </header>
+            <button
+              type="button"
+              className="modal-close-button"
+              onClick={onClose}
+              aria-label="بستن پنجره"
+            >
+              <img src={closeIcon} alt="" />
+            </button>
+          </header>
 
-        <div className="modal-body">{children}</div>
+          <div className="modal-body">{children}</div>
+        </div>
       </section>
     </div>
   )

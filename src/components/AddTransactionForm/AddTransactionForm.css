@@ -353,9 +353,10 @@
   }
 
   .form-actions button {
-    width: 182px;
+    width: auto;
     height: 40px;
-    flex: 0 0 182px;
+    flex: 1 1 0;
+    min-width: 0;
     padding: 0 16px;
     border-radius: 8px;
     box-sizing: border-box;
