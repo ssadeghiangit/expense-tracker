@@ -1,13 +1,7 @@
 import { useState } from 'react'
-import { isValidJalaaliDate, toJalaali } from 'jalaali-js'
+import { getGregorianDateFromJalali } from '../../utils/jalaliDate'
 import './AddTransactionForm.css'
 import calendarIcon from '../../assets/Icons/Calendar.svg'
-
-function convertPersianDigits(value) {
-  return value.replace(/[۰-۹]/g, (digit) =>
-    '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit).toString(),
-  )
-}
 
 function AddTransactionForm({ onAddTransaction, onCancel }) {
   const [formData, setFormData] = useState({
@@ -20,39 +14,51 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
   function handleChange(event) {
     const { name, value } = event.target
 
+    let newValue = value
+
+    if (name === 'date') {
+      newValue = ''
+      let digitCount = 0
+      let slashCount = 0
+
+      for (const char of value) {
+        const isDigit = '0123456789۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩'.includes(char)
+
+        if (isDigit && digitCount < 8) {
+          newValue += char
+          digitCount++
+        } else if (char === '/' && slashCount < 2) {
+          newValue += char
+          slashCount++
+        }
+      }
+    }
+
     setFormData((prevFormData) => ({
       ...prevFormData,
-      [name]: value,
+      [name]: newValue,
     }))
   }
 
   function handleSubmit(event) {
     event.preventDefault()
 
-    const normalizedDate = convertPersianDigits(formData.date)
-    const [year, month, day] = normalizedDate.split('/').map(Number)
+    const gregorianDate = getGregorianDateFromJalali(formData.date)
 
-    // بررسی معتبر بودن تاریخ شمسی
-    if (!isValidJalaaliDate(year, month, day)) {
+    if (!gregorianDate) {
       alert('تاریخ واردشده معتبر نیست.')
       return
     }
 
-    // تبدیل تاریخ امروز به شمسی
     const today = new Date()
-    const currentDate = toJalaali(
-      today.getFullYear(),
-      today.getMonth() + 1,
-      today.getDate(),
-    )
 
-    // بررسی اینکه تاریخ واردشده در آینده نباشد
     const isFutureDate =
-      year > currentDate.jy ||
-      (year === currentDate.jy && month > currentDate.jm) ||
-      (year === currentDate.jy &&
-        month === currentDate.jm &&
-        day > currentDate.jd)
+      gregorianDate.getFullYear() > today.getFullYear() ||
+      (gregorianDate.getFullYear() === today.getFullYear() &&
+        gregorianDate.getMonth() > today.getMonth()) ||
+      (gregorianDate.getFullYear() === today.getFullYear() &&
+        gregorianDate.getMonth() === today.getMonth() &&
+        gregorianDate.getDate() > today.getDate())
 
     if (isFutureDate) {
       alert('تاریخ تراکنش نمی‌تواند در آینده باشد.')
@@ -72,7 +78,8 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
                 id="date"
                 name="date"
                 type="text"
-                pattern="[0-9۰-۹]{4}/[0-9۰-۹]{2}/[0-9۰-۹]{2}"
+                inputMode="numeric"
+                maxLength={10}
                 title="تاریخ را به شکل سال/ماه/روز وارد کنید"
                 required
                 value={formData.date}

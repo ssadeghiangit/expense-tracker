@@ -29,18 +29,14 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
                 <td>{formatDate(transaction.date)}</td>
 
                 <td className="income">
-                  {transaction.type === 'income' ? (
+                  {transaction.type === 'income' && (
                     <span dir="ltr">+{formatAmount(transaction.amount)}</span>
-                  ) : (
-                    '-'
                   )}
                 </td>
 
                 <td className="expense">
-                  {transaction.type === 'expense' ? (
+                  {transaction.type === 'expense' && (
                     <span dir="ltr">-{formatAmount(transaction.amount)}</span>
-                  ) : (
-                    '-'
                   )}
                 </td>
 

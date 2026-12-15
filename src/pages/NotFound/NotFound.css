@@ -1,0 +1,54 @@
+.not-found-container {
+  width: 448px;
+  height: 434.14px;
+  margin-inline: auto;
+  margin-top: 180px;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+.not-found-container h1 {
+  margin: 0;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 100%;
+  text-align: center;
+}
+
+.not-found-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 600px) {
+  .not-found-container {
+    width: calc(100% - 32px);
+    height: 372.71px;
+    margin-inline: auto;
+    margin-top: 224px;
+  }
+
+  .not-found-container img {
+    width: 332px;
+    height: 245.71px;
+    object-fit: contain;
+  }
+
+  .not-found-container h1 {
+    width: 332px;
+    height: 31px;
+    margin: 0;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+  }
+}
