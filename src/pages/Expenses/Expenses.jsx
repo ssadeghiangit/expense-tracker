@@ -12,6 +12,9 @@ function Expenses() {
     return savedTransactions ? JSON.parse(savedTransactions) : []
   })
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const sortedTransactions = [...transactionsList].sort((a, b) =>
+    b.date.localeCompare(a.date),
+  )
   useEffect(() => {
     localStorage.setItem('expenseTrackerData', JSON.stringify(transactionsList))
   }, [transactionsList])
@@ -63,7 +66,7 @@ function Expenses() {
 
       {transactionsList.length > 0 ? (
         <TransactionTable
-          transactions={transactionsList}
+          transactions={sortedTransactions}
           onDeleteTransaction={handleDeleteTransaction}
         />
       ) : (
