@@ -1,3 +1,6 @@
+.transaction-table {
+  margin-top: 24px;
+}
 .transaction-table table {
   width: 100%;
   border-collapse: collapse;
