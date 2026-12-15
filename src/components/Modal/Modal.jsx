@@ -1,7 +1,20 @@
 import './Modal.css'
+import { useEffect } from 'react'
 import closeIcon from '../../assets/Icons/Button Close.svg'
 
 function Modal({ isOpen, onClose, title, children }) {
+  useEffect(() => {
+    if (!isOpen) return
+
+    const previousOverflow = document.body.style.overflow
+
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [isOpen])
+
   if (!isOpen) {
     return null
   }
