@@ -1,0 +1,49 @@
+.add-transaction-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 199px;
+  height: 48px;
+  padding: 4px 24px;
+  gap: 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: #0e33f3;
+  color: #ffffff;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.add-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.app-container {
+  width: calc(100% - 32px);
+  max-width: 768px;
+  min-height: 803px;
+  margin: 0 auto;
+  padding: 36px 24px;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .app-container {
+    min-height: 875px;
+  }
+}
