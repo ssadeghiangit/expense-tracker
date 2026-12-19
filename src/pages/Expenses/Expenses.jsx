@@ -1,9 +1,9 @@
 import './Expenses.css'
 import { useEffect, useState } from 'react'
-import TransactionTable from '../../components/transactionTable/TransactionTable'
-import Modal from '../../components/modal/Modal'
+import TransactionTable from '../../components/TransactionTable/TransactionTable'
+import Modal from '../../components/Modal/modal'
 import AddTransactionForm from '../../components/AddTransactionForm/AddTransactionForm'
-import EmptyState from '../../components/emptyState/EmptyState'
+import EmptyState from '../../components/EmptyState/EmptyState'
 
 function Expenses() {
   const [transactionsList, setTransactionsList] = useState(() => {
