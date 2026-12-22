@@ -22,3 +22,6 @@ body {
   min-height: 100vh;
   justify-content: center;
 }
+.form-control {
+  position: relative;
+}

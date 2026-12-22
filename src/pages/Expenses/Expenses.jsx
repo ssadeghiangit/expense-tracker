@@ -1,44 +1,15 @@
 import './Expenses.css'
-import { useEffect, useState } from 'react'
-import TransactionTable from '../../components/transactionTable/TransactionTable'
-import Modal from '../../components/modal/Modal'
+import { useState, useContext } from 'react'
+import TransactionContext from '../../context/TransactionContext'
+import TransactionTable from '../../components/TransactionTable/TransactionTable'
+import Modal from '../../components/Modal/modal'
 import AddTransactionForm from '../../components/AddTransactionForm/AddTransactionForm'
-import EmptyState from '../../components/emptyState/EmptyState'
+import EmptyState from '../../components/EmptyState/EmptyState'
 
 function Expenses() {
-  const [transactionsList, setTransactionsList] = useState(() => {
-    const savedTransactions = localStorage.getItem('expenseTrackerData')
+  const { transactions } = useContext(TransactionContext)
 
-    return savedTransactions ? JSON.parse(savedTransactions) : []
-  })
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const sortedTransactions = [...transactionsList].sort((a, b) =>
-    b.date.localeCompare(a.date),
-  )
-  useEffect(() => {
-    localStorage.setItem('expenseTrackerData', JSON.stringify(transactionsList))
-  }, [transactionsList])
-
-  function handleAddTransaction(newTransaction) {
-    setTransactionsList((prevTransactions) => [
-      ...prevTransactions,
-      {
-        ...newTransaction,
-        amount: Number(newTransaction.amount),
-        id: Date.now(),
-      },
-    ])
-
-    setIsModalOpen(false)
-  }
-
-  function handleDeleteTransaction(transactionId) {
-    setTransactionsList((prevTransactions) =>
-      prevTransactions.filter(
-        (transaction) => transaction.id !== transactionId,
-      ),
-    )
-  }
 
   return (
     <div className="app-container">
@@ -59,19 +30,12 @@ function Expenses() {
         title="افزودن تراکنش"
       >
         <AddTransactionForm
-          onAddTransaction={handleAddTransaction}
+          onSuccess={() => setIsModalOpen(false)}
           onCancel={() => setIsModalOpen(false)}
         />
       </Modal>
 
-      {transactionsList.length > 0 ? (
-        <TransactionTable
-          transactions={sortedTransactions}
-          onDeleteTransaction={handleDeleteTransaction}
-        />
-      ) : (
-        <EmptyState />
-      )}
+      {transactions.length > 0 ? <TransactionTable /> : <EmptyState />}
     </div>
   )
 }

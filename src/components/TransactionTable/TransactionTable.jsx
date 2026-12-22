@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import TransactionContext from '../../context/TransactionContext'
 import './TransactionTable.css'
 import deleteIcon from '../../assets/Icons/delete.svg'
 
@@ -8,7 +10,12 @@ function formatDate(date) {
 function formatAmount(amount) {
   return amount.toLocaleString('fa-IR')
 }
-function TransactionTable({ transactions, onDeleteTransaction }) {
+
+function TransactionTable() {
+  const { transactions, dispatch } = useContext(TransactionContext)
+  const sortedTransactions = [...transactions].sort((a, b) =>
+    b.date.localeCompare(a.date),
+  )
   return (
     <div className="transaction-table">
       <div className="desktop-table">
@@ -24,7 +31,7 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
           </thead>
 
           <tbody>
-            {transactions.map((transaction) => (
+            {sortedTransactions.map((transaction) => (
               <tr key={transaction.id}>
                 <td>{formatDate(transaction.date)}</td>
 
@@ -46,7 +53,12 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
                     type="button"
                     className="delete-transaction-button"
                     aria-label={`حذف تراکنش ${transaction.description}`}
-                    onClick={() => onDeleteTransaction(transaction.id)}
+                    onClick={() =>
+                      dispatch({
+                        type: 'DELETE_TRANSACTION',
+                        payload: transaction.id,
+                      })
+                    }
                   >
                     <img src={deleteIcon} alt="" />
                   </button>
@@ -57,7 +69,7 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
         </table>
       </div>
       <div className="mobile-transactions">
-        {transactions.map((transaction) => (
+        {sortedTransactions.map((transaction) => (
           <div className="transaction-card" key={transaction.id}>
             <div className="transaction-card-right">
               <span>{formatDate(transaction.date)}</span>
@@ -80,7 +92,12 @@ function TransactionTable({ transactions, onDeleteTransaction }) {
                 type="button"
                 className="delete-transaction-button"
                 aria-label={`حذف تراکنش ${transaction.description}`}
-                onClick={() => onDeleteTransaction(transaction.id)}
+                onClick={() =>
+                  dispatch({
+                    type: 'DELETE_TRANSACTION',
+                    payload: transaction.id,
+                  })
+                }
               >
                 <img src={deleteIcon} alt="" />
               </button>
