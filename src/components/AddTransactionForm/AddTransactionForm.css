@@ -72,6 +72,7 @@
 }
 
 .form-control {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -99,9 +100,16 @@
   font-size: 14px;
 }
 
+.form-control input.field-invalid {
+  border-color: #ef4e4e;
+}
+
+.form-control input.field-valid {
+  border-color: #3ebd93;
+}
+
 .form-control input:focus {
   outline: none;
-  border-color: #0e33f3;
 }
 
 .form-control input:focus-visible {
@@ -181,6 +189,7 @@
   color: #242d35;
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
 }
+
 .transaction-type-control {
   display: flex;
   justify-content: flex-end;
@@ -189,6 +198,7 @@
   height: 22px;
   direction: ltr;
 }
+
 .transaction-type-options {
   display: flex;
   flex-direction: row;
@@ -200,6 +210,7 @@
   flex: 0 0 312px;
   direction: ltr;
 }
+
 .radio-option > span:first-child {
   display: flex;
   align-items: center;
@@ -253,8 +264,17 @@
   position: relative;
 }
 
-.date-control input {
-  padding-left: 40px;
+.field-error {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 2;
+  color: #ef4e4e;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
 }
 
 .calendar-icon {
@@ -266,34 +286,43 @@
   height: 24px;
   pointer-events: none;
 }
+
 .date-control input {
   text-align: right;
   direction: rtl;
   padding-left: 40px;
 }
+
 @media (max-width: 552px) {
+  .form-fields {
+    width: 100%;
+    padding: 0 26px;
+    box-sizing: border-box;
+  }
+
   .form-row {
-    justify-content: center;
     width: 100%;
     height: 40px;
     padding: 0;
   }
 
   .form-item {
-    width: 360px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px;
+    width: 100%;
     max-width: 100%;
-    margin: 0 auto;
+    margin: 0;
   }
 
   .form-label {
     width: 120px;
-    flex: 0 0 120px;
+    min-width: 0;
   }
 
   .form-control {
-    width: 240px;
-    flex: 0 0 240px;
+    width: 100%;
     min-width: 0;
+    flex: none;
   }
 
   .form-row--type {
@@ -302,33 +331,32 @@
 
   .form-row--type .form-item {
     display: grid;
-    grid-template-columns: 240px 120px;
+    grid-template-columns: minmax(0, 1fr) 120px;
+    width: 100%;
     height: 24px;
   }
 
   .form-row--type .form-control {
-    width: 240px;
-    height: 22px;
+    width: 100%;
+    min-width: 0;
     flex: none;
   }
 
   .transaction-type-control {
-    width: 240px;
-    height: 22px;
+    width: 100%;
+    min-width: 0;
   }
 
   .transaction-type-options {
-    width: 240px;
-    height: 22px;
-    flex: 0 0 240px;
-    justify-content: space-between;
+    width: 100%;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .radio-option {
-    width: 116px;
-    flex: 0 0 116px;
-    height: 22px;
-    gap: 16px;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
   }
 
   .radio-option > span:first-child {
