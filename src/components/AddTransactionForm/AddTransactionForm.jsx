@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useState, useContext } from 'react'
+import TransactionContext from '../../context/TransactionContext'
 import { getGregorianDateFromJalali } from '../../utils/jalaliDate'
 import './AddTransactionForm.css'
 import calendarIcon from '../../assets/Icons/Calendar.svg'
 
-function AddTransactionForm({ onAddTransaction, onCancel }) {
+function AddTransactionForm({ onSuccess, onCancel }) {
+  const { dispatch } = useContext(TransactionContext)
   const [formData, setFormData] = useState({
     date: '',
     amount: '',
@@ -65,7 +67,15 @@ function AddTransactionForm({ onAddTransaction, onCancel }) {
       return
     }
 
-    onAddTransaction(formData)
+    dispatch({
+      type: 'ADD_TRANSACTION',
+      payload: {
+        ...formData,
+        amount: Number(formData.amount),
+        id: Date.now(),
+      },
+    })
+    onSuccess()
   }
 
   return (
