@@ -2,7 +2,7 @@ import './Expenses.css'
 import { useState, useContext } from 'react'
 import TransactionContext from '../../context/TransactionContext'
 import TransactionTable from '../../components/TransactionTable/TransactionTable'
-import Modal from '../../components/Modal/modal'
+import Modal from '../../components/Modal/Modal'
 import AddTransactionForm from '../../components/AddTransactionForm/AddTransactionForm'
 import EmptyState from '../../components/EmptyState/EmptyState'
 

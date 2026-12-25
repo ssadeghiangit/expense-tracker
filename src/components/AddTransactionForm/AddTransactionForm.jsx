@@ -8,13 +8,13 @@ function validateField(name, value) {
   switch (name) {
     case 'date': {
       if (!value.trim()) {
-        return 'وارد کردن تاریخ الزامی است.'
+        return 'وارد کردن تاریخ الزامی است'
       }
 
       const gregorianDate = getGregorianDateFromJalali(value)
 
       if (!gregorianDate) {
-        return 'تاریخ واردشده معتبر نیست.'
+        return 'تاریخ واردشده معتبر نیست'
       }
 
       const today = new Date()
@@ -28,7 +28,7 @@ function validateField(name, value) {
           gregorianDate.getDate() > today.getDate())
 
       if (isFutureDate) {
-        return 'تاریخ تراکنش نمی‌تواند در آینده باشد.'
+        return 'تاریخ تراکنش نمی‌تواند در آینده باشد'
       }
 
       return ''
@@ -36,25 +36,25 @@ function validateField(name, value) {
 
     case 'amount':
       if (value.trim() === '') {
-        return 'وارد کردن مبلغ الزامی است.'
+        return 'وارد کردن مبلغ الزامی است'
       }
 
       if (!Number.isFinite(Number(value)) || Number(value) <= 0) {
-        return 'مبلغ باید بیشتر از صفر باشد.'
+        return 'مبلغ باید بیشتر از صفر باشد'
       }
 
       return ''
 
     case 'type':
       if (value !== 'income' && value !== 'expense') {
-        return 'نوع تراکنش را انتخاب کنید.'
+        return 'نوع تراکنش را انتخاب کنید'
       }
 
       return ''
 
     case 'description':
       if (!value.trim()) {
-        return 'وارد کردن شرح الزامی است.'
+        return 'وارد کردن شرح الزامی است'
       }
 
       return ''
