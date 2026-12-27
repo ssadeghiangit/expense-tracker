@@ -42,3 +42,7 @@ export function calculateMonthlyChartData(transactions) {
       expense: data.expense,
     }))
 }
+
+export function formatCurrency(amount) {
+  return new Intl.NumberFormat('fa-IR').format(amount)
+}
