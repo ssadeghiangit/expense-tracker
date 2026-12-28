@@ -3,10 +3,12 @@ import TransactionContext from '../../context/TransactionContext'
 import {
   calculateTotal,
   calculateBalance,
-  calculateMonthlyChartData
+  calculateMonthlyChartData,
 } from '../../utils/dashboardUtils'
+
 import SummaryCards from './components/SummaryCards'
 import MonthlyChart from './components/MonthlyChart'
+import MonthlyBalanceChart from './components/MonthlyBalanceChart'
 
 import './Dashboard.css'
 
@@ -28,6 +30,7 @@ function Dashboard() {
         balance={balance}
       />
       <MonthlyChart data={monthlyChartData} />
+      <MonthlyBalanceChart data={monthlyChartData} />
     </div>
   )
 }

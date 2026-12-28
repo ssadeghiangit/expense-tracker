@@ -40,6 +40,7 @@ export function calculateMonthlyChartData(transactions) {
       month,
       income: data.income,
       expense: data.expense,
+      balance: data.income - data.expense,
     }))
 }
 
