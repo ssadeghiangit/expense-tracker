@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useMemo } from 'react'
 import TransactionContext from '../../context/TransactionContext'
 import {
   calculateTotal,
@@ -14,10 +14,24 @@ import './Dashboard.css'
 
 function Dashboard() {
   const { transactions } = useContext(TransactionContext)
-  const totalIncome = calculateTotal(transactions, 'income')
-  const totalExpenses = calculateTotal(transactions, 'expense')
-  const balance = calculateBalance(totalIncome, totalExpenses)
-  const monthlyChartData = calculateMonthlyChartData(transactions)
+
+  const totalIncome = useMemo(
+    () => calculateTotal(transactions, 'income'),
+    [transactions],
+  )
+  const totalExpenses = useMemo(
+    () => calculateTotal(transactions, 'expense'),
+    [transactions],
+  )
+  const balance = useMemo(
+    () => calculateBalance(totalIncome, totalExpenses),
+    [totalIncome, totalExpenses],
+  )
+
+  const monthlyChartData = useMemo(
+    () => calculateMonthlyChartData(transactions),
+    [transactions],
+  )
 
   return (
     <div className="dashboard-container">

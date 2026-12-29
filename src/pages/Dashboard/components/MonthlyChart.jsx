@@ -37,10 +37,12 @@ function MonthlyChart({ data }) {
             }
           />
           <YAxis tick={{ dx: -58 }} tickFormatter={formatCurrency} />
+
           <Tooltip
-            labelFormatter={(value) => {
-              return `ماه: ${value.toString().replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[digit])}`
-            }}
+            labelFormatter={(value) =>
+              `ماه: ${value.toString().replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[digit])}`
+            }
+            formatter={(value) => `${formatCurrency(value)} تومان`}
           />
           <Legend
             formatter={(value) => (
