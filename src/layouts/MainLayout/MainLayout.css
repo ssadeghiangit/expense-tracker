@@ -2,7 +2,6 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  padding-bottom: 24px;
 }
 
 .app-header {
@@ -14,13 +13,11 @@
   height: 64px;
   background-color: #ffffff;
 }
-
 .app-header nav {
   display: flex;
   gap: 0;
   margin-inline-start: 9px;
 }
-
 .app-layout {
   min-height: 100vh;
   background-color: #dcdfe3;
@@ -45,7 +42,6 @@
   align-items: center;
   gap: 4px;
 }
-
 .app-header nav a {
   display: flex;
   justify-content: center;
@@ -57,7 +53,6 @@
   color: inherit;
   white-space: nowrap;
 }
-
 .app-header nav a:first-child {
   width: 75px;
 }
@@ -65,16 +60,10 @@
 .app-header nav a:last-child {
   width: 115px;
 }
-
 @media (max-width: 600px) {
-  .app-content {
-    padding-bottom: 16px;
-  }
-
   .app-layout {
     gap: 16px;
   }
-
   .app-header {
     padding-inline: 16px 0;
     justify-content: space-between;
