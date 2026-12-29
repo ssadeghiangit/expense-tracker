@@ -1,0 +1,79 @@
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: 100%;
+    margin-top: 24px;
+    direction: rtl;
+}
+
+.income-card,
+.expenses-card,
+.balance-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-height: 140px;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #ebeff2;
+    border-top: 3px solid;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.income-card {
+    border-top-color: #3ebd93;
+}
+
+.expenses-card {
+    border-top-color: #ef4e4e;
+}
+
+.balance-card {
+    border-top-color: #0e33f3;
+}
+
+.summary-cards h3 {
+    margin: 0;
+    color: #6b7580;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.summary-cards p {
+    margin: 0;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.income-card p {
+    color: #21845f;
+}
+
+.expenses-card p {
+    color: #d94343;
+}
+
+.balance-card p {
+    color: #0e33f3;
+}
+
+@media (max-width: 600px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .income-card,
+  .expenses-card,
+  .balance-card {
+    min-height: 110px;
+    padding: 20px;
+  }
+}
