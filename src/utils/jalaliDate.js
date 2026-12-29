@@ -90,3 +90,27 @@ export function getGregorianDateFromJalali(value) {
 
   return null
 }
+
+export function isFutureJalaliDate(value) {
+  const gregorianDate = getGregorianDateFromJalali(value)
+
+  if (!gregorianDate) {
+    return false
+  }
+
+  const transactionDate = new Date(
+    gregorianDate.getFullYear(),
+    gregorianDate.getMonth(),
+    gregorianDate.getDate(),
+  )
+
+  const today = new Date()
+
+  const todayDate = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate(),
+  )
+
+  return transactionDate > todayDate
+}
