@@ -1,68 +1,8 @@
 import { useState, useContext } from 'react'
 import TransactionContext from '../../context/TransactionContext'
-import { getGregorianDateFromJalali } from '../../utils/jalaliDate'
+import { validateField } from '../../utils/transactionValidation'
 import './AddTransactionForm.css'
 import calendarIcon from '../../assets/Icons/Calendar.svg'
-
-function validateField(name, value) {
-  switch (name) {
-    case 'date': {
-      if (!value.trim()) {
-        return 'وارد کردن تاریخ الزامی است'
-      }
-
-      const gregorianDate = getGregorianDateFromJalali(value)
-
-      if (!gregorianDate) {
-        return 'تاریخ واردشده معتبر نیست'
-      }
-
-      const today = new Date()
-
-      const isFutureDate =
-        gregorianDate.getFullYear() > today.getFullYear() ||
-        (gregorianDate.getFullYear() === today.getFullYear() &&
-          gregorianDate.getMonth() > today.getMonth()) ||
-        (gregorianDate.getFullYear() === today.getFullYear() &&
-          gregorianDate.getMonth() === today.getMonth() &&
-          gregorianDate.getDate() > today.getDate())
-
-      if (isFutureDate) {
-        return 'تاریخ تراکنش نمی‌تواند در آینده باشد'
-      }
-
-      return ''
-    }
-
-    case 'amount':
-      if (value.trim() === '') {
-        return 'وارد کردن مبلغ الزامی است'
-      }
-
-      if (!Number.isFinite(Number(value)) || Number(value) <= 0) {
-        return 'مبلغ باید بیشتر از صفر باشد'
-      }
-
-      return ''
-
-    case 'type':
-      if (value !== 'income' && value !== 'expense') {
-        return 'نوع تراکنش را انتخاب کنید'
-      }
-
-      return ''
-
-    case 'description':
-      if (!value.trim()) {
-        return 'وارد کردن شرح الزامی است'
-      }
-
-      return ''
-
-    default:
-      return ''
-  }
-}
 
 function AddTransactionForm({ onSuccess, onCancel }) {
   const { dispatch } = useContext(TransactionContext)
